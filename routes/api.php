@@ -1,19 +1,18 @@
 <?php
 
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\OrdenController;
+use App\Http\Controllers\OrdenAsignacionController;
 
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "api" middleware group. Make something great!
-|
-*/
-
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+// Rutas de Órdenes
+Route::prefix('ordenes')->group(function () {
+    Route::post('/', [OrdenController::class, 'store']);
+    Route::get('/', [OrdenController::class, 'index']);
+    Route::get('/{id}', [OrdenController::class, 'show']);
+    
+    // Asignaciones
+    Route::post('/{ordenId}/asignaciones', [OrdenAsignacionController::class, 'store']);
+    
+    // Actualizar estado parcial
+    Route::patch('/{ordenId}/areas/{areaId}', [OrdenAsignacionController::class, 'updateEstadoParcial']);
 });
